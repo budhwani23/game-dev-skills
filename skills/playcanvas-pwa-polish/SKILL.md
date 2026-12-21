@@ -1,6 +1,6 @@
 ---
 name: playcanvas-pwa-polish
-description: Enforce PlayCanvas mobile PWA budgets, AABB-based semantic placement, character-to-prop scale calibration, Freesound MCP audio sourcing/cleaning, localStorage autosave, orientation prompts, and Inspect Mode camera tweening.
+description: Enforce PlayCanvas mobile PWA budgets, AABB-based semantic placement, character-to-prop scale calibration, installable offline PWA packaging (manifest, icons, service worker), Freesound MCP audio sourcing/cleaning, localStorage autosave, orientation prompts, and Inspect Mode camera tweening.
 ---
 
 # PlayCanvas PWA Polish
@@ -75,3 +75,8 @@ node <skill-directory>/scripts/clean-audio.mjs
 - **Autosave**: persist solved PDC node IDs, collected inventory items, and toggled prop states to `localStorage` under a versioned key (for example `escape_room_save_v1`). Provide a clean reset action for New Game / Replay.
 - **Orientation Prompt**: on touch/mobile viewports where `window.innerHeight > window.innerWidth`, show a lightweight landscape orientation prompt overlay without crashing or resetting game state.
 - **Inspect Mode Camera Tween**: when inspecting a lock, note, drawer, or keypad, smoothly tween the camera position and rotation (eased position lerp + quaternion slerp, ~0.35s–0.5s) to the prop's close-up inspect anchor. Tween cleanly back to the 3rd-person follow camera on exit.
+- **Installable Offline PWA Packaging**:
+  - Ship `public/manifest.webmanifest` with `display: "standalone"`, relative `start_url` / `scope: "./"`, `theme_color`, `background_color`, and separate `"any"` (`192×192`, `512×512`) and `"maskable"` (`512×512`, emblem inside central `~68%` safe circle) PNG icons. Include iOS Home Screen tags (`apple-touch-icon` `180×180`, `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-mobile-web-app-title`).
+  - Generate an offline precaching `sw.js` at build time with content-hashed cache invalidation (deleting old caches on `activate` + calling `clients.claim()`) that handles `> 2 MB` WebGL engine bundles (note Workbox's default `2 MiB` cap if using `vite-plugin-pwa`). Register the service worker only in production (`import.meta.env.PROD`).
+  - Surface a subtle Start-screen `beforeinstallprompt` **Install App** button where supported, plus an iOS *Share → Add to Home Screen* hint.
+  - **Runtime Verification Gate**: verify `./manifest.webmanifest` and all declared icons return HTTP `200`, an active service worker controls the page (`navigator.serviceWorker.controller !== null`), and a full offline reload (`context.setOffline(true)`) boots the PlayCanvas app with `0` console, page, or failed-request errors.
