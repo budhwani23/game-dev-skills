@@ -1,6 +1,6 @@
 ---
 name: playcanvas-pwa-polish
-description: Enforce PlayCanvas mobile PWA budgets, AABB-based semantic placement, Freesound MCP audio sourcing/cleaning, localStorage autosave, orientation prompts, and Inspect Mode camera tweening.
+description: Enforce PlayCanvas mobile PWA budgets, AABB-based semantic placement, character-to-prop scale calibration, Freesound MCP audio sourcing/cleaning, localStorage autosave, orientation prompts, and Inspect Mode camera tweening.
 ---
 
 # PlayCanvas PWA Polish
@@ -16,7 +16,19 @@ Apply these rules whenever assembling, lighting, adding audio to, or optimizing 
   - `wall`: position along the wall plane, then offset inward along the wall normal by `childHalfExtent` along that axis plus `inset`
 - Recompute colliders from the final calibrated `aabb` bounds.
 
-## 2. Mobile PWA Performance Budgets
+## 2. Character-to-Prop Scale & Proportion Calibration
+
+Never size a procedural or `.glb` player character in isolation. Calibrate the character's measured AABB against the room's hero furniture before locking camera framing or collision radii:
+
+- **Width vs. Seating (`charBodyWidth / chairWidth`)**: `<= 0.90` (target `0.75–0.88`). Shoulders, arms, coat/skirt flare, and headwear brim must fit within chair width so the character never looks wider than room seating.
+- **Height vs. Doorway (`charHeight / doorHeight`)**: `0.50–0.65` for stylized low-poly dioramas (`0.75–0.85` for realistic scale), preserving generous doorway headroom (`doorHeight >= 1.55 × charHeight` in dioramas; `>= 1.18 ×` realistic).
+- **Height vs. Desk / Counter (`deskTopY / charHeight`)**: `0.55–0.72` for stylized dioramas (`0.42–0.50` realistic), while keeping character head/hat clearly above chair backrests (`charHeight >= 1.15 × chairBackTopY`).
+- **Collision Radius & Ground Footprint**: Keep horizontal `playerRadius <= 0.50 × charBodyWidth` and size contact shadow discs / floor walk markers proportionally (`shadowRadius <= 0.55 × charBodyWidth`) so movement hugs furniture without invisible gaps.
+- **Camera Follow Target Y**: Aim 3rd-person follow cameras at `~0.60–0.70 × charHeight` (chest/shoulder level) and re-tune whenever character scale changes.
+- **Non-Sinking Animation Grounding**: Ensure idle breathing and walk bob offsets stay `>= 0` (for example `(Math.sin(phase) * 0.5 + 0.5) * amp`) so boots/feet never sink below `floorY`.
+- **Runtime Verification Gate**: In headless Playwright/`inspect-runtime` verification, measure character local AABB dimensions (`localWidthX`, `localDepthZ`, `height`, `minY`) and hero prop dimensions (`doorHeight`, `deskTopY`, `chairWidth`), assert ratio bounds programmatically, and visually inspect a screenshot of the character beside seating and desk furniture.
+
+## 3. Mobile PWA Performance Budgets
 
 - **Lighting**:
   - 1 directional light with shadow resolution capped at `512`–`1024`.
@@ -32,7 +44,7 @@ Apply these rules whenever assembling, lighting, adding audio to, or optimizing 
 - **Component Systems**:
   - Remember `src/main.ts` uses `AppBase`; explicitly register `SoundComponentSystem` and `AudioHandler` before calling `addComponent('sound')` or loading `.mp3` assets.
 
-## 3. Freesound MCP Audio Pipeline
+## 4. Freesound MCP Audio Pipeline
 
 Configure the target game project's `.agents/mcp_config.json` using the bundled template for your OS:
 
@@ -58,7 +70,7 @@ node <skill-directory>/scripts/clean-audio.mjs
 - Copy or reference final `.mp3` files in `public/audio/` (or configure Vite) so relative runtime paths (`./audio/<name>.mp3`) resolve in production builds.
 - **Autoplay compliance**: unlock/resume the Web Audio `AudioContext` on the first user gesture (`pointerdown`, `touchstart`, `click`, or `keydown`).
 
-## 4. PWA Survival and UX Polish
+## 5. PWA Survival and UX Polish
 
 - **Autosave**: persist solved PDC node IDs, collected inventory items, and toggled prop states to `localStorage` under a versioned key (for example `escape_room_save_v1`). Provide a clean reset action for New Game / Replay.
 - **Orientation Prompt**: on touch/mobile viewports where `window.innerHeight > window.innerWidth`, show a lightweight landscape orientation prompt overlay without crashing or resetting game state.
