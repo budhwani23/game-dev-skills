@@ -1,12 +1,14 @@
 # Session Handoff
-Last Updated: 2026-12-21 01:55
+Last Updated: 2026-12-21 14:38
 Last Harness: Antigravity
 
 ## Current State
-- Working / verified: `npx --yes skills add . --list` discovers all 3 skills (`escape-room-architect`, `playcanvas-adaptive-controls`, `playcanvas-pwa-polish`) with exit `0`. `validate-pdc.mjs` passed valid graph (exit `0`) and rejected cyclic/orphan graph (exit `1`). `clean-audio.mjs` exited `0` when `assets/audio/raw/` is absent.
+- Working / verified: `npx --yes skills add . --list` discovers all 4 skills (`escape-room-architect`, `playcanvas-adaptive-controls`, `playcanvas-offline-coop`, `playcanvas-pwa-polish`) with exit `0`. `validate-pdc.mjs` passed valid graph (exit `0`) and rejected cyclic/orphan graph (exit `1`). `validate-coop-graph.mjs` passed `coop_puzzle_graph.example.json` (exit `0`, 0 warnings) and rejected cyclic and one-way graphs (exit `1`). `clean-audio.mjs` exited `0` when `assets/audio/raw/` is absent.
 - Broken / incomplete: None.
 
 ## Recently Completed
+- Added `skills/playcanvas-offline-coop/` with `SKILL.md`, `scripts/validate-coop-graph.mjs`, and `references/coop_puzzle_graph.example.json` (deterministic seeds, strict role-view isolation, non-repetitive asymmetric puzzle channels, and Single-Device Pass-and-Play Curtain toggle).
+- Updated `README.md`, `AGENTS.md`, and `.context/HANDOFF.md` to document and verify the new skill.
 - Converted repo from PlayCanvas app template to a pure Agent Skills repository under `skills/`.
 - Bundled `validate-pdc.mjs` and `assets_manifest.example.json` inside `skills/escape-room-architect/`.
 - Bundled `clean-audio.mjs` and OS-specific Freesound MCP config templates (`mcp_config.windows.json`, `mcp_config.unix.json`) inside `skills/playcanvas-pwa-polish/`.
@@ -26,4 +28,5 @@ Last Harness: Antigravity
 ## Quick Commands
 - Discover skills: `npx --yes skills add . --list`
 - Validate PDC: `node skills/escape-room-architect/scripts/validate-pdc.mjs <graph.json>`
+- Validate co-op graph: `node skills/playcanvas-offline-coop/scripts/validate-coop-graph.mjs <coop_puzzle_graph.json>`
 - Clean Audio: `node skills/playcanvas-pwa-polish/scripts/clean-audio.mjs`

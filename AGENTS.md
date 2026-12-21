@@ -11,6 +11,7 @@ Read `.context/HANDOFF.md` first before planning or editing. Keep it concise and
 - `skills/escape-room-architect/`: Puzzle design, backward PDC workflow, `scripts/validate-pdc.mjs`, and `references/assets_manifest.example.json`.
 - `skills/playcanvas-pwa-polish/`: Mobile PWA budgets, AABB placement, Freesound audio pipeline, `scripts/clean-audio.mjs`, and OS-specific MCP config references.
 - `skills/playcanvas-adaptive-controls/`: Unified desktop + mobile PWA 3rd-person controller and Inspect Mode interaction rules.
+- `skills/playcanvas-offline-coop/`: Zero-internet 2-player asymmetric co-op architecture (deterministic seeds, role-view isolation, non-repetitive channels, Pass-and-Play Curtain toggle), `scripts/validate-coop-graph.mjs`, and `references/coop_puzzle_graph.example.json`.
 - `prompts/new-game.md`: Reusable fill-in-the-blank prompt chaining the full escape room workflow.
 - `README.md`: Repo description, prerequisites, and installation/setup instructions.
 
@@ -25,4 +26,5 @@ Read `.context/HANDOFF.md` first before planning or editing. Keep it concise and
 
 - Discover skills: `npx --yes skills add . --list`
 - Test PDC validator: `node skills/escape-room-architect/scripts/validate-pdc.mjs <path-to-graph.json>`
+- Test co-op graph validator: `node skills/playcanvas-offline-coop/scripts/validate-coop-graph.mjs <path-to-coop_puzzle_graph.json>`
 - Test audio cleaner: `node skills/playcanvas-pwa-polish/scripts/clean-audio.mjs`

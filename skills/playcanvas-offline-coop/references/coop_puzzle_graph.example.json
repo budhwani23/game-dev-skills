@@ -1,0 +1,109 @@
+{
+  "goal": "exit_door",
+  "nodes": [
+    {
+      "id": "start_drawer_a",
+      "title": "Desk Drawer (Room A)",
+      "owner": "A",
+      "channel": "Setup",
+      "mechanic": "SlidingDrawer",
+      "requires": [],
+      "hints": [
+        "Start by checking the unlocked furniture in Room A.",
+        "Open the left desk drawer to inspect its contents.",
+        "Take the brass handle for the rotatable sculpture on the desk."
+      ]
+    },
+    {
+      "id": "start_phonograph_b",
+      "title": "Silhouettes & Phonograph (Room B)",
+      "owner": "B",
+      "channel": "Setup",
+      "mechanic": "InspectableClue",
+      "requires": [],
+      "hints": [
+        "Look closely at the walls and desk in Room B.",
+        "Two charred shadow outlines sit on the North and West walls beside a scratched phonograph.",
+        "Inspect both wall silhouettes and play the phonograph so you can describe them to Player A."
+      ]
+    },
+    {
+      "id": "orrery_shadows_a",
+      "title": "Dual-Shadow Orrery (Room A)",
+      "owner": "A",
+      "channel": "SpatialPerspective",
+      "mechanic": "RotatingOrrery",
+      "requires": ["start_drawer_a", "start_phonograph_b"],
+      "hints": [
+        "The brass sculpture casts shadows onto both the North and West walls.",
+        "Ask Player B to describe the two burned shadow silhouettes on their corresponding walls.",
+        "Rotate the base turntable and upper ring until both shadows match Player B's outlines simultaneously."
+      ]
+    },
+    {
+      "id": "carillon_bells_a",
+      "title": "Scrambled Carillon (Room A)",
+      "owner": "A",
+      "channel": "AuditoryContour",
+      "mechanic": "BellSequence",
+      "requires": ["orrery_shadows_a", "start_phonograph_b"],
+      "hints": [
+        "The four hanging bells play distinct pitches when rung, regardless of their crest icons.",
+        "Have Player B play their phonograph melody and describe the pitch contour (or visual wave).",
+        "Map each bell crest to its pitch height and ring all four bells in Player B's exact melody order."
+      ]
+    },
+    {
+      "id": "logic_switchboard_b",
+      "title": "Conditional Tile Switchboard (Room B)",
+      "owner": "B",
+      "channel": "ConditionalLogic",
+      "mechanic": "TileSwitchboard",
+      "requires": ["carillon_bells_a"],
+      "hints": [
+        "The 3x3 brass switchboard cannot be solved by inspecting Room B alone.",
+        "Describe the cracked tile position and corner pin colors to Player A, who holds the 3-rule ledger.",
+        "Follow all three conditional rules together to press the exact three tiles in order."
+      ]
+    },
+    {
+      "id": "key_press_b",
+      "title": "Cross-Time Key Press (Room B)",
+      "owner": "B",
+      "channel": "MechanicalEcho",
+      "mechanic": "KeyCuttingPress",
+      "requires": ["carillon_bells_a", "logic_switchboard_b"],
+      "hints": [
+        "The key-cutting press needs three notch depths before pulling the lever.",
+        "Ask Player A to read the engraved tooth-depth mold on their half-key bow.",
+        "Set the three sliders to match Player A's notch depths, pull the lever, and relay the Reverse Seal."
+      ]
+    },
+    {
+      "id": "split_spectrum_both",
+      "title": "Split-Spectrum Desk Blotter (Both Rooms)",
+      "owner": "both",
+      "channel": "OrthogonalSynthesis",
+      "mechanic": "SplitLampBlotter",
+      "requires": ["carillon_bells_a", "logic_switchboard_b"],
+      "hints": [
+        "Each lamp filter reveals only half of every digit on the desk blotter.",
+        "Room A's Amber Filter shows horizontal bars; Room B's Cobalt Lens shows vertical bars.",
+        "Overlay each slot verbally (horizontals + verticals) to reconstruct the full 4-digit exit code."
+      ]
+    },
+    {
+      "id": "exit_door",
+      "title": "Synchronized Exit Doors (Both Rooms)",
+      "owner": "both",
+      "channel": "SynchronizedClimax",
+      "mechanic": "DualExitLock",
+      "requires": ["key_press_b", "split_spectrum_both"],
+      "hints": [
+        "Both exit doors require a Master Key and the shared 4-digit code.",
+        "Player A unlocks their Master Key using Player B's Reverse Seal; Player B uses the pressed key.",
+        "Insert each Master Key and enter the reconstructed Split-Spectrum code to escape together."
+      ]
+    }
+  ]
+}

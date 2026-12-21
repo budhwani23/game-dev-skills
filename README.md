@@ -12,6 +12,7 @@ Reusable AI Agent Skills for designing, building, and polishing **3rd-person low
 | `escape-room-architect` | Researches escape-game mechanics, builds a backward Puzzle Dependency Chart (PDC) with parallel branches and 3-tier hints, defines semantic room anchors, and validates solvability as a hard gate before coding. | `scripts/validate-pdc.mjs`, `references/assets_manifest.example.json` |
 | `playcanvas-pwa-polish` | Enforces AABB semantic placement, mobile PWA budgets (1 directional light + 1 warm hemisphere, `<120` draw calls, DPR cap `1.5`, box colliders), Freesound MCP audio sourcing/cleaning, `localStorage` autosave, landscape prompts, and Inspect Mode camera tweening. | `scripts/clean-audio.mjs`, `references/mcp_config.windows.json`, `references/mcp_config.unix.json` |
 | `playcanvas-adaptive-controls` | Defines a unified `Idle`/`Walk`/`Run`/`Interact` 3rd-person controller covering desktop (`WASD`/Arrows, drag or Pointer Lock orbit, `E`/Left-Click, `Esc`) and mobile PWA (floating left joystick, DPR-normalized right touch-drag look, proximity Inspect/Use button, Inspect Mode tap). | — |
+| `playcanvas-offline-coop` | Designs zero-internet 2-player asymmetric co-op escape rooms using deterministic shared seeds, isolated role views, non-repetitive communication channels, a single-device Pass-and-Play Curtain toggle, and automated co-op DAG validation. | `scripts/validate-coop-graph.mjs`, `references/coop_puzzle_graph.example.json` |
 
 ## Prerequisites
 
@@ -42,7 +43,7 @@ npx skills add playcanvas/skills
 Install into your PlayCanvas project:
 
 ```bash
-# Install all 3 skills into the current project
+# Install all 4 skills into the current project
 npx skills add budhwani23/game-dev-skills
 
 # Install a single skill
@@ -111,6 +112,9 @@ Run from your game project root, replacing `<skill-dir>` with where your agent i
 # Validate a Puzzle Dependency Chart for cycles, missing refs, softlocks, and orphans
 node <skill-dir>/scripts/validate-pdc.mjs design/puzzle_graph.json
 
+# Validate an offline 2-player co-op puzzle graph for bidirectional interdependence and channel variety
+node <skill-dir>/scripts/validate-coop-graph.mjs design/coop_puzzle_graph.json
+
 # Trim leading silence, normalize loudness, and export mono 96k .mp3 clips to assets/audio/
 node <skill-dir>/scripts/clean-audio.mjs
 ```
@@ -130,6 +134,12 @@ game-dev-skills/
 │   │       └── validate-pdc.mjs
 │   ├── playcanvas-adaptive-controls/
 │   │   └── SKILL.md
+│   ├── playcanvas-offline-coop/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── coop_puzzle_graph.example.json
+│   │   └── scripts/
+│   │       └── validate-coop-graph.mjs
 │   └── playcanvas-pwa-polish/
 │       ├── SKILL.md
 │       ├── references/
