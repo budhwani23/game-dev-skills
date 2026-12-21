@@ -1,0 +1,28 @@
+# AGENTS.md
+
+A standalone Agent Skills repository (`skills.sh` / `npx skills add` compatible) for designing and building 3rd-person low-poly Escape Room PWAs in PlayCanvas. This repo contains **skills, bundled helper scripts, reference configs, and a starter prompt** — not a PlayCanvas app project.
+
+## Session Handoff
+
+Read `.context/HANDOFF.md` first before planning or editing. Keep it concise and updated after milestones, architectural decisions, or blockers.
+
+## Layout
+
+- `skills/escape-room-architect/`: Puzzle design, backward PDC workflow, `scripts/validate-pdc.mjs`, and `references/assets_manifest.example.json`.
+- `skills/playcanvas-pwa-polish/`: Mobile PWA budgets, AABB placement, Freesound audio pipeline, `scripts/clean-audio.mjs`, and OS-specific MCP config references.
+- `skills/playcanvas-adaptive-controls/`: Unified desktop + mobile PWA 3rd-person controller and Inspect Mode interaction rules.
+- `prompts/new-game.md`: Reusable fill-in-the-blank prompt chaining the full escape room workflow.
+- `README.md`: Repo description, prerequisites, and installation/setup instructions.
+
+## Conventions
+
+- Every skill under `skills/<name>/SKILL.md` must have valid YAML frontmatter with `name` matching the directory name and a concise `description`.
+- Keep each skill self-contained: scripts and references live inside that skill's `scripts/` and `references/` folders and are documented relative to `<skill-directory>`.
+- Never hardcode secrets in MCP reference configs; always use `${FREESOUND_API_KEY}`.
+- Do not commit PlayCanvas app scaffolding (`src/`, `package.json`, `node_modules/`, etc.) or official `playcanvas/skills` copies into this repository.
+
+## Verification Commands
+
+- Discover skills: `npx --yes skills add . --list`
+- Test PDC validator: `node skills/escape-room-architect/scripts/validate-pdc.mjs <path-to-graph.json>`
+- Test audio cleaner: `node skills/playcanvas-pwa-polish/scripts/clean-audio.mjs`

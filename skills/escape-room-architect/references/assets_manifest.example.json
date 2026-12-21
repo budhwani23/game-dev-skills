@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "units": "meters",
+  "notes": "Starter manifest for 3rd-person low-poly Escape Room PWAs. Calibrate scale, groundOffsetY, and yawOffsetDeg using inspect-glb and calibrate-model before placing props in PlayCanvas.",
+  "character": {
+    "id": "player_01",
+    "file": "assets/models/player_01.glb",
+    "role": "character",
+    "targetHeightMeters": 1.7,
+    "collider": {
+      "type": "box",
+      "halfExtents": [0.3, 0.85, 0.3]
+    },
+    "expectedClips": ["Idle", "Walk", "Run", "Interact"],
+    "calibration": {
+      "scale": 1.0,
+      "groundOffsetY": 0.0,
+      "yawOffsetDeg": 0
+    }
+  },
+  "props": [
+    {
+      "id": "desk_01",
+      "file": "assets/models/desk_01.glb",
+      "role": "furniture",
+      "mechanic": null,
+      "staticBatch": true,
+      "anchor": {
+        "type": "wall",
+        "wall": "north",
+        "offsetAlong": -1.2,
+        "inset": 0.05
+      },
+      "collider": "box",
+      "targetDimensionsMeters": {
+        "width": 1.6,
+        "height": 0.78,
+        "depth": 0.8
+      },
+      "calibration": {
+        "scale": 1.0,
+        "groundOffsetY": 0.0,
+        "yawOffsetDeg": 0
+      }
+    },
+    {
+      "id": "drawer_01",
+      "file": "assets/models/drawer_01.glb",
+      "role": "interactable",
+      "mechanic": "SlidingDrawer",
+      "staticBatch": false,
+      "anchor": {
+        "type": "onTopOf",
+        "targetId": "desk_01",
+        "offsetX": -0.35,
+        "offsetZ": 0.0
+      },
+      "collider": "box",
+      "targetDimensionsMeters": {
+        "width": 0.55,
+        "height": 0.32,
+        "depth": 0.45
+      },
+      "calibration": {
+        "scale": 1.0,
+        "groundOffsetY": 0.0,
+        "yawOffsetDeg": 0
+      }
+    },
+    {
+      "id": "safe_01",
+      "file": "assets/models/safe_01.glb",
+      "role": "interactable",
+      "mechanic": "KeypadLock",
+      "staticBatch": false,
+      "anchor": {
+        "type": "onTopOf",
+        "targetId": "desk_01",
+        "offsetX": 0.42,
+        "offsetZ": 0.0
+      },
+      "collider": "box",
+      "targetDimensionsMeters": {
+        "width": 0.42,
+        "height": 0.36,
+        "depth": 0.38
+      },
+      "calibration": {
+        "scale": 1.0,
+        "groundOffsetY": 0.0,
+        "yawOffsetDeg": 0
+      }
+    },
+    {
+      "id": "door_01",
+      "file": "assets/models/door_01.glb",
+      "role": "exit",
+      "mechanic": "KeyLock",
+      "staticBatch": false,
+      "anchor": {
+        "type": "wall",
+        "wall": "south",
+        "offsetAlong": 0.0,
+        "inset": 0.0
+      },
+      "collider": "box",
+      "targetDimensionsMeters": {
+        "width": 1.1,
+        "height": 2.2,
+        "depth": 0.14
+      },
+      "calibration": {
+        "scale": 1.0,
+        "groundOffsetY": 0.0,
+        "yawOffsetDeg": 180
+      }
+    }
+  ]
+}

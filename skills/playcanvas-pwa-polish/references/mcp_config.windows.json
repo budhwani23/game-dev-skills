@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "freesound": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@mushan_bit/freesound-mcp"],
+      "env": {
+        "FREESOUND_API_KEY": "${FREESOUND_API_KEY}"
+      }
+    }
+  }
+}
