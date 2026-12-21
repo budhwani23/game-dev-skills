@@ -27,6 +27,11 @@ Support **both** direct movement and goal-driven navigation:
 - **Click/Tap-to-Walk**: clicking/tapping open floor places a subtle pulsing ground target marker and walks smoothly there, sliding along box colliders.
 - **Click/Tap Prop → Auto-Walk & Interact**: clicking/tapping an interactive prop walks to a guaranteed walkable approach point outside furniture colliders (with a short stuck-progress fallback), faces the prop, triggers `Interact`, and activates/inspects it.
 - **4 Animation States**: `Idle`, `Walk`, `Run` (PC `Shift` or mobile joystick outer ring), and `Interact` (brief reach/lean trigger). Smoothly slerp facing yaw toward movement; keep collision volumes box-shaped.
+- **Natural Articulated Locomotion & Stride-Synced Animation**:
+  - **Articulated Limbs**: Include knee (`kneeL`/`kneeR`) and elbow (`elbowL`/`elbowR`) pivots on procedural/stylized rigs — never rigid peg-leg single boxes. Flex the swinging knee backward during swing-through and keep the planted support knee softly cushioned.
+  - **Distance-Locked Stride Phase**: Drive walk/run cycle phase from **actual post-collision ground distance moved** (`phase += (actualMove / strideMeters) * Math.PI`) rather than raw input state, preventing foot-sliding/ice-skating and wall-moonwalking. Trigger footstep cues on heel strike (`Math.cos(phase)` zero-crossing).
+  - **Smooth Velocity & Continuous Pose Blending**: Damp horizontal acceleration/deceleration (with gentle arrival slowdown on click/tap-to-walk) and smoothly damp joint angles across `Idle`/`Walk`/`Run`/`Interact` rather than snapping limbs to `0°` in one frame.
+  - **Secondary Motion**: Opposite arm swing with forward elbow bend, subtle pelvis/torso counter-rotation (`Y` twist), gentle lateral weight shift onto the planted leg, smooth cosine vertical bob (`>= 0`, no V-cusp bounce or floor sinking), and head stabilization against forward torso lean.
 
 ## 2. PC Controls (Hybrid Diorama — Zero Click/Orbit Conflict)
 

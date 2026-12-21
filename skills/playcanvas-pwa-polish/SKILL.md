@@ -34,6 +34,7 @@ Never size a procedural or `.glb` player character in isolation. Calibrate the c
   - 1 directional light with shadow resolution capped at `512`–`1024`.
   - 1 warm hemisphere/ambient light (`app.scene.ambientLight` or hemisphere fill).
   - No bloom, no SSAO, and no expensive post-processing passes on mobile.
+  - **Dynamic Moving-Character Shadows**: never leave `SHADOWUPDATE_THISFRAME` frozen on a directional light when a 3rd-person character moves through the room, or the character's cast shadow stays stranded at spawn. Use `SHADOWUPDATE_REALTIME` on the single directional key light and keep total real-time draw calls **under 120** by setting `castShadows: false` on small/flush/recessed details (knobs, plaques, wall tiles, books inside shelves, belts/scarves/hands/hair) while keeping `castShadows: true` on room architecture, hero furniture, and the character's main body silhouette. Keep any foot contact-shadow disc subtle (`opacity ~0.25–0.30`) so it grounds boots without clashing with the live directional shadow. Verify via `inspect-runtime` that `shadowUpdateMode === SHADOWUPDATE_REALTIME` (`2`), draw calls stay `< 120` while walking, and inspect a post-walk screenshot confirming the shadow stays anchored to the character's boots.
 - **Batching and Draw Calls**:
   - Mark static room architecture and non-moving props for Static Batching and call `app.batcher.generate()`.
   - Keep total draw calls **under 120** (verify with `inspect-runtime` or the PlayCanvas Inspector).

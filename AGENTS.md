@@ -9,8 +9,8 @@ Read `.context/HANDOFF.md` first before planning or editing. Keep it concise and
 ## Layout
 
 - `skills/escape-room-architect/`: Puzzle design, backward PDC workflow, `scripts/validate-pdc.mjs`, and `references/assets_manifest.example.json`.
-- `skills/playcanvas-pwa-polish/`: Mobile PWA budgets, AABB placement, character-to-prop scale calibration, installable offline PWA packaging (manifest, icons, service worker), Freesound audio pipeline, `scripts/clean-audio.mjs`, and OS-specific MCP config references.
-- `skills/playcanvas-adaptive-controls/`: Hybrid desktop + mobile PWA 3rd-person diorama controller (click/tap-to-walk, auto-walk interact, Right-Drag/`Q`·`R` orbit, smart-tap floating joystick, pinch zoom, Inspect tilt/reset, padded hitboxes, diegetic prompts).
+- `skills/playcanvas-pwa-polish/`: Mobile PWA budgets, realtime moving-character shadows, AABB placement, character-to-prop scale calibration, installable offline PWA packaging (manifest, icons, service worker), Freesound audio pipeline, `scripts/clean-audio.mjs`, and OS-specific MCP config references.
+- `skills/playcanvas-adaptive-controls/`: Hybrid desktop + mobile PWA 3rd-person diorama controller (articulated distance-synced gait, click/tap-to-walk, auto-walk interact, Right-Drag/`Q`·`R` orbit, smart-tap floating joystick, pinch zoom, Inspect tilt/reset, padded hitboxes, diegetic prompts).
 - `skills/playcanvas-offline-coop/`: Zero-internet 2-player asymmetric co-op architecture (deterministic seeds, role-view isolation, non-repetitive channels, Pass-and-Play Curtain toggle), `scripts/validate-coop-graph.mjs`, and `references/coop_puzzle_graph.example.json`.
 - `prompts/new-game.md`: Reusable fill-in-the-blank prompt chaining the full escape room workflow.
 - `README.md`: Repo description, prerequisites, and installation/setup instructions.
