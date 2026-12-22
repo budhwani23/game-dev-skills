@@ -1,11 +1,11 @@
 ---
-name: playcanvas-offline-coop
+name: escape-room-coop-offline
 description: Design and build zero-internet 2-player asymmetric co-op PlayCanvas escape rooms using deterministic shared seeds, isolated role views, non-repetitive communication channels, a single-device Pass-and-Play Curtain toggle, and automated co-op graph validation.
 ---
 
-# PlayCanvas Offline Co-op
+# Escape Room Co-op Offline
 
-Use this skill when designing or building a 2-player asymmetric co-op PlayCanvas game that must run completely offline (no backend, WebSockets, or WebRTC required). Resolve bundled helper files (`scripts/validate-coop-graph.mjs` and `references/coop_puzzle_graph.example.json`) relative to this skill directory. Do not skip Phase 4.
+Use this skill after **`escape-room-architect`** (`design/mechanics_brief.md`, `design/room.json`, `assets/assets_manifest.json`) when designing or building a 2-player asymmetric co-op escape room that must run completely offline (no backend, WebSockets, or WebRTC required). Resolve bundled helper files (`scripts/validate-coop-graph.mjs` and `references/coop_puzzle_graph.example.json`) relative to this skill directory. Do not skip Phase 4.
 
 ## Phase 1: Deterministic Seed & Zero-Network Sync Contract
 

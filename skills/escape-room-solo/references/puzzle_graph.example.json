@@ -1,0 +1,77 @@
+{
+  "title": "The Curator's Study (Example Solo PDC)",
+  "goal": "exit_door",
+  "nodes": [
+    {
+      "id": "drawer_note",
+      "title": "Desk Drawer Note",
+      "mechanic": "SlidingDrawer",
+      "requires": [],
+      "reward": "keypad_digits",
+      "hints": [
+        "Search the writing desk along the north wall.",
+        "The left drawer slides open without a key.",
+        "Open the left desk drawer and inspect the note to read the safe code."
+      ]
+    },
+    {
+      "id": "wall_chart",
+      "title": "Star Chart Plaque",
+      "mechanic": "InspectableClue",
+      "requires": [],
+      "reward": "weight_order",
+      "hints": [
+        "Look closely at the framed diagrams on the west wall.",
+        "Three brass orbs are circled with Roman numerals.",
+        "Read the star chart order to determine which brass weight goes on the pedestal."
+      ]
+    },
+    {
+      "id": "safe_lock",
+      "title": "Brass Wall Safe",
+      "mechanic": "KeypadLock",
+      "requires": ["drawer_note"],
+      "reward": "exit_key",
+      "hints": [
+        "Notice the small keypad mounted on the north-wall safe.",
+        "Use the digits uncovered inside the writing desk drawer.",
+        "Enter the code from the drawer note into the safe keypad to retrieve the brass key."
+      ]
+    },
+    {
+      "id": "pedestal_plate",
+      "title": "Counterweight Pedestal",
+      "mechanic": "WeightPlate",
+      "requires": ["wall_chart"],
+      "reward": "power_token",
+      "hints": [
+        "The pedestal near the bookcase reacts to weight.",
+        "Check the star chart for the right orb weight to rest on it.",
+        "Place the marked brass orb on the weight plate to expose the breaker recess."
+      ]
+    },
+    {
+      "id": "breaker_lever",
+      "title": "Conduit Breaker Lever",
+      "mechanic": "LeverSwitch",
+      "requires": ["pedestal_plate"],
+      "reward": "door_power_on",
+      "hints": [
+        "The exit door's upper indicator lamp is unlit.",
+        "Flip the newly uncovered lever to restore power to the lock bolt.",
+        "Pull the breaker lever down to unlock the powered bolt on the exit door."
+      ]
+    },
+    {
+      "id": "exit_door",
+      "title": "Main Exit Door",
+      "mechanic": "KeyLock",
+      "requires": ["safe_lock", "breaker_lever"],
+      "hints": [
+        "Two locks hold the main exit door shut.",
+        "Restore power with the breaker lever and recover the brass key from the safe.",
+        "Select the brass key and interact with the powered exit door to escape."
+      ]
+    }
+  ]
+}

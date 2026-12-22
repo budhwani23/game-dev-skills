@@ -66,4 +66,4 @@ Keep all touch UI inside `env(safe-area-inset-*)` and update floating overlays v
 
 - **Generous Padded Hitboxes**: Inflate interactive raycast bounding boxes **`1.35×–2.0×`** (stronger padding on touch, with minimum half-extents such as `0.14 m` PC / `0.22 m` touch) to eliminate pixel hunting on small props.
 - **Floating Diegetic World-Space Prompt**: Project a clean badge above the nearest in-range prop via `camera.worldToScreen(...)` (`[E]` + contextual Eye/Hand/Gear icon on PC; glowing icon + label on mobile), positioned via CSS `transform: translate3d(...)` so it tracks smoothly at 60 FPS.
-- **Cutaway Camera Discipline**: Clamp diorama yaw/pitch so walls never occlude the player or puzzle stations.
+- **Cutaway Camera Discipline**: Pair full **360° camera orbit** with `escape-room-architect`'s 4-wall dynamic auto-cutaway (hiding only the wall(s) between the camera and interior with hysteresis) so walls never occlude the player or puzzle stations; only clamp yaw/pitch in fixed 2-wall rooms.
